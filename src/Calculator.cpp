@@ -13,12 +13,7 @@ class Parser {
     double parseNumber() {
         skipWhitespace();
         size_t start = pos;
-        bool hasDecimal = false;
         if (pos < str.length() && (str[pos] == '+' || str[pos] == '-')) {
-            pos++;
-        }
-        while (pos < str.length() && (std::isdigit(str[pos]) || str[pos] == '.')) {
-            if (str[pos] == '.') hasDecimal = true;
             pos++;
         }
         if (start == pos) {
